@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 205">
+<rect width="360" height="205" fill="#dee5ff"/>
+<g style="filter:drop-shadow(0px 9px 7px #20203025)"><g transform="rotate(-12 180 100)"><rect x="86" y="35" width="174" height="129" rx="10" fill="#8296dd"/><rect x="86" y="31" width="174" height="129" rx="10" fill="white"/><rect x="94" y="39" width="158" height="112" fill="#849be5"/></g>
+<g transform="rotate(8 180 100)"><rect x="104" y="46" width="174" height="126" rx="10" fill="#8793c6"/><rect x="104" y="42" width="174" height="126" rx="10" fill="white"/>
+<path fill="#aecaff" d="M112 50h158v110H112z"/><circle cx="215" cy="91" r="23" fill="#fff4bc"/><path d="M112 121l48-43 67 58 43-25v49H112" fill="#667ac8"/><path d="M112 138l43-18 34 11 54-29 27 14v44H112" fill="#283c80"/>
+<rect x="202" y="136" width="80" height="34" rx="7" fill="#202a46"/><text x="242" y="159" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="19" fill="white">.CRM</text></g></g></svg>

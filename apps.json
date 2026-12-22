@@ -1,0 +1,40 @@
+[
+  {
+    "id": "yucount",
+    "name": "ゆカウント",
+    "type": "Web",
+    "description": "YouTubeやニコニコ動画の再生前に、曲のテンポに合わせてノック音を鳴らします。",
+    "steps": [
+      "動画のURLを貼り付けます。",
+      "曲の拍に合わせてタップします。",
+      "開始位置を選び、ノック付き再生を押します。"
+    ],
+    "url": "https://yucount.yutakemo.workers.dev/",
+    "history": []
+  },
+  {
+    "id": "yuposi",
+    "name": "ゆポジ",
+    "type": "Web",
+    "description": "スマホのカメラで立ち位置をチェック。撮影中に元の位置へ戻れるよう、記号で案内します。",
+    "steps": [
+      "スマホを固定し、カメラの使用を許可します。",
+      "全身が映る場所で基準位置を登録します。",
+      "画面の記号を見ながら位置を調整します。"
+    ],
+    "url": "https://yuposi.yutakemo.workers.dev/",
+    "history": []
+  },
+  {
+    "id": "crm",
+    "name": "CRM Thumbnail Provider",
+    "type": "Windows",
+    "description": "Canonの動画ファイル（.CRM）のサムネイルを、エクスプローラーに表示します。",
+    "steps": [
+      "Windows 10（64ビット）以降が対象です。",
+      "導入後、エクスプローラーで中アイコンまたは大きいアイコンを選びます。"
+    ],
+    "url": "https://github.com/ytkm-lab/crm-thumbnail-provider/releases/latest",
+    "history": []
+  }
+]
