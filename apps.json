@@ -10,7 +10,19 @@
       "開始位置を選び、ノック付き再生を押します。"
     ],
     "url": "https://yucount.yutakemo.workers.dev/",
-    "history": []
+    "history": [],
+    "jaTitle": "YouTube・ニコニコ動画のダンス練習用カウントイン",
+    "repo": "yucount-public",
+    "en": {
+      "name": "YuCount",
+      "title": "Dance practice count-in for YouTube and Niconico",
+      "description": "Hear a count-in at the tempo of your song before the video starts. Give yourself time to step away from the screen and get ready.",
+      "steps": [
+        "Paste a YouTube or Niconico video URL into the Japanese interface.",
+        "Tap along with the beat to set the tempo.",
+        "Choose where to start and press ノック付き再生 to play with a count-in."
+      ]
+    }
   },
   {
     "id": "yuposi",
@@ -23,7 +35,19 @@
       "画面の記号を見ながら位置を調整します。"
     ],
     "url": "https://yuposi.yutakemo.workers.dev/",
-    "history": []
+    "history": [],
+    "jaTitle": "スマホカメラで撮影時の立ち位置を確認",
+    "repo": "yuposi-public",
+    "en": {
+      "name": "YuPosi",
+      "title": "Camera position guide for solo filming",
+      "description": "Find your mark between takes. A large symbol on your phone shows which way to move. Camera images are processed on your device.",
+      "steps": [
+        "Mount your phone so you can see the screen. Allow camera access in the Japanese interface.",
+        "Stand where your entire body is in frame and save that position.",
+        "Follow the symbol to return to your mark. Keep the phone in the same place."
+      ]
+    }
   },
   {
     "id": "crm",
@@ -31,10 +55,55 @@
     "type": "Windows",
     "description": "Canonの動画ファイル（.CRM）のサムネイルを、エクスプローラーに表示します。",
     "steps": [
-      "Windows 10（64ビット）以降が対象です。",
-      "導入後、エクスプローラーで中アイコンまたは大きいアイコンを選びます。"
+      "Windows 10・11（x64）で配布ZIPを展開し、フォルダーを移動せずに使える場所に置きます。",
+      "エクスプローラーが再起動するため作業を保存し、展開先でPowerShellから install.ps1 を実行します。",
+      "中アイコンまたは大アイコンを選びます。解除するには uninstall.ps1 を実行します。"
     ],
     "url": "https://github.com/ytkm-lab/crm-thumbnail-provider/releases/latest",
-    "history": []
+    "history": [],
+    "jaTitle": "Canon RAW動画のサムネイルをWindowsで表示",
+    "repo": "crm-thumbnail-provider",
+    "en": {
+      "name": "CRM Thumbnail Provider",
+      "title": "Canon CRM thumbnails in Windows File Explorer",
+      "description": "Preview Canon RAW clips in a folder using the JPEG embedded in each supported .CRM file. Designed for EOS R5 Mark II footage.",
+      "steps": [
+        "On Windows 10 or 11 x64, download CRM-Thumbnail-Provider-win64.zip from Assets.",
+        "Extract the ZIP to a permanent folder. Save your work first because the installer restarts Explorer.",
+        "Run install.ps1 from PowerShell in that folder. Keep the folder in place.",
+        "Select Medium icons or Large icons in File Explorer. Run uninstall.ps1 to remove the extension."
+      ]
+    }
+  },
+  {
+    "id": "crm-stars",
+    "name": "CRM Stars",
+    "type": "Windows",
+    "description": "CanonのRAW動画（.CRM）に記録された星を、エクスプローラーの「評価」列で確認できる拡張機能です。EOS R5 Mark IIの実写ファイルで星の表示を確認済みです（試験版）。",
+    "steps": [
+      "Windows（x64）向けです。動画内のXMPに保存された評価を読み取ります。元の動画は変更しません。",
+      "GitHubの「Assets」から CRMStars-0.1.0-beta.1-x64.zip をダウンロードします。署名のない試験版です。ZIPを展開し、CRMStarsSetup.exeを管理者権限で実行します。",
+      "動画フォルダーを開き直し、表示を「詳細」にします。列の見出しを右クリックし、「その他」から「評価」を選びます。",
+      "星が空欄でも、評価を読み取れなかった可能性があります。素材を削除する前にカメラで確認してください。",
+      "アンインストールするには、同じセットアップをもう一度実行します。"
+    ],
+    "url": "https://github.com/ytkm-lab/crm-stars/releases/tag/v0.1.0-beta.1",
+    "history": [
+      "2026-12-29　0.1.0-beta.1　CRM動画の星を表示するWindows向け試験版を公開しました。"
+    ],
+    "jaTitle": "Canon RAW動画の星をWindowsの評価列に表示",
+    "repo": "crm-stars",
+    "en": {
+      "name": "CRM Stars",
+      "title": "Canon CRM star ratings in Windows File Explorer",
+      "description": "See in-camera star ratings alongside your .CRM files in the Rating column. This read-only beta has been tested with EOS R5 Mark II footage.",
+      "steps": [
+        "Download CRMStars-0.1.0-beta.1-x64.zip under Assets. This unsigned beta requires Windows x64.",
+        "Extract the ZIP and run CRMStarsSetup.exe as administrator.",
+        "Reopen the folder in Details view. Right-click a column heading, choose More and check Rating.",
+        "Only embedded XMP ratings are supported. A blank can mean an unreadable rating. Check the camera before deleting footage.",
+        "Run the same installer again to uninstall."
+      ]
+    }
   }
 ]

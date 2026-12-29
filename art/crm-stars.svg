@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 205">
+<rect width="360" height="205" fill="#ffebc9"/>
+<g transform="rotate(-5 180 103)">
+<rect x="55" y="41" width="250" height="136" rx="14" fill="#dfad65"/>
+<rect x="55" y="34" width="250" height="136" rx="14" fill="white"/>
+<path d="M56 61H304" stroke="#ede8dd" stroke-width="2"/>
+<path d="M74 48h1m10 0h1m10 0h1" stroke="#ff875d" stroke-width="6" stroke-linecap="round"/>
+<rect x="65" y="99" width="230" height="32" rx="6" fill="#fff3dc"/>
+<path d="M76 83h65m-65 32h51m-51 32h61" stroke="#384059" stroke-width="7" stroke-linecap="round"/>
+<g font-family="Segoe UI Symbol,sans-serif" font-size="21" fill="#ec921b" letter-spacing="2"><text x="168" y="90">★★★</text><text x="168" y="122">★★★★★</text><text x="168" y="154">★★★★</text></g>
+</g></svg>

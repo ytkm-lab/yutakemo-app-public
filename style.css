@@ -14,3 +14,6 @@ footer{margin:64px 0 24px;border-top:1px solid #eee;padding-top:24px;font-size:1
 article{max-width:600px;margin:40px auto;line-height:2}article .art{margin:24px 0;border-radius:20px;overflow:hidden}article .btn{display:inline-block;margin-top:16px}h3{margin:32px 0 8px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){header{height:70px;font-size:12px}.brand{font-size:16px;gap:6px}h1{margin-top:36px}nav{margin-top:26px}.grid{grid-template-columns:1fr}.copy p{min-height:auto}footer{font-size:11px}}
+article h1{font-size:clamp(24px,4vw,36px);line-height:1.2;margin:12px 0}article li{overflow-wrap:anywhere;margin-bottom:8px}
+header,footer,.actions{flex-wrap:wrap;gap:8px}.brand{margin-right:auto}header>a:last-child{margin-left:12px}
+@media(max-width:420px){header>a:last-child{display:none}.btn,button{padding:10px 13px}.copy{padding:18px}}
