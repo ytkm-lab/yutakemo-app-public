@@ -1,5 +1,7 @@
 # YUTAKEMO APP
 
+[ご要望・不具合報告 / Feedback & bug reports](https://yutakemo-app.yutakemo.workers.dev/support) · 非公開 / Private
+
 ダンス練習、ひとりでの撮影、Canon RAW 動画の整理に使えるツールをまとめています。
 
 [日本語](https://yutakemo-app.yutakemo.workers.dev/) · [English](https://yutakemo-app.yutakemo.workers.dev/en)

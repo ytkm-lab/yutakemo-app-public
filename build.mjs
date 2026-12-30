@@ -29,7 +29,7 @@ function page(id,en,title,desc,body,app){
  <header><a class="brand" href="${local('',en)}">${logo}YUTAKEMO APP</a>
  <a href="${local(paired?id:'',!en)}" lang="${en?'ja':'en'}">${en?'日本語':'English'}</a>
  <a href="https://yutakemo.wixsite.com/ytkm">${en?'Main site':'公式サイト'} ↗</a></header>
- <main>${body}</main><footer>© YUTAKEMO APP <a href="${github}yutakemo-app-public">GitHub</a>${en?'<a href="history.html">Updates (日本語)</a>':'<a href="history.html">更新履歴</a> <a href="support.html">お問い合わせ</a>'}</footer>
+ <main>${body}</main><footer>© YUTAKEMO APP <a href="${github}yutakemo-app-public">GitHub</a>${en?'<a href="support.html">Feedback</a> <a href="history.html">Updates (日本語)</a>':'<a href="history.html">更新履歴</a> <a href="support.html">ご要望・お問い合わせ</a>'}</footer>
  ${beacon?`<small>${en?'Page traffic is measured with':'ページの閲覧状況の集計に'} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>${en?'.':' を使用しています。'}</small><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${beacon}"}'></script>`:''}
  </body></html>`
  pages.set('/'+local(id,en),html)
@@ -59,7 +59,14 @@ tabs.forEach((tab,i)=>tab.onclick=()=>{
 </script>`)
 }
 page('history',false,'更新履歴','アプリのリリースと変更点',`<article><a href="index.html">← アプリ一覧</a><h1>更新履歴</h1><h3>サイトの更新</h3>${JSON.parse(readFileSync('history.json','utf8')).map(h=>'<p><strong>'+esc(h.date)+'</strong>　'+esc(h.text)+'</p>').join('')}<h3>アプリの更新</h3>${apps.map(a=>'<p><a href="'+a.id+'.html">'+esc(a.name)+'</a>　'+(a.history.length?a.history.map(s=>esc(s)).join(' / '):'更新情報は準備中です。')+'</p>').join('')}</article>`)
-page('support',false,'お問い合わせ','不具合報告・機能要望の受付状況','<article><a href="index.html">← アプリ一覧</a><h2>不具合報告・機能要望</h2><p>受付窓口は準備中です。</p></article>')
+page('support',false,'ご要望・お問い合わせ / Feedback','全アプリ共通のご要望・不具合報告フォーム。Send feedback about any app.',`<article>
+<a href="index.html">← アプリ一覧</a>　<a href="en.html" lang="en">All apps</a>
+<h1>ご要望・お問い合わせ</h1>
+<p>すべてのアプリのご要望、不具合、ご質問をこちらで受け付けます。返信が必要な場合だけメールアドレスをご記入ください。回答は公開されません。</p>
+<h2 lang="en">Feedback &amp; support</h2>
+<p lang="en">Choose an app and send a request, bug report or question. Responses are private. Include your email only if you would like a reply.</p>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSej-FwEZKFELoI46XY07IwEs2Xoqvwse_JzG_9GK_5L7NMTAg/viewform">フォームを開く / Open Google Form ↗</a>
+<iframe title="ご要望・お問い合わせ / Feedback" src="https://docs.google.com/forms/d/e/1FAIpQLSej-FwEZKFELoI46XY07IwEs2Xoqvwse_JzG_9GK_5L7NMTAg/viewform?embedded=true" width="100%" height="1450" style="border:0;margin-top:24px" loading="lazy" referrerpolicy="no-referrer"></iframe></article>`)
 mkdirSync('dist',{recursive:true})
 for(const [path,html] of pages)writeFileSync('dist'+path,html)
 if(process.argv.includes('--serve'))createServer((req,res)=>{
