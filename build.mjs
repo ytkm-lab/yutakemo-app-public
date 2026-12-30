@@ -16,12 +16,12 @@ const logo='<svg width="33" height="33" viewBox="0 0 32 32"><rect width="32" hei
 function page(id,en,title,desc,body,app){
  const lang=en?'en':'ja'
  const url=base+slug(id,en)
- const paired=!['support','history'].includes(id)
+ const paired=id!=='history'
  const alt=paired?['ja','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${base+slug(id,l==='en')}">`).join(''):''
  const data=app?{'@context':'https://schema.org','@type':'SoftwareApplication',name:app.name,description:desc,url,inLanguage:lang,operatingSystem:app.type==='Web'?'Web browser':'Windows x64',applicationCategory:'MultimediaApplication',sameAs:github+app.repo}:null
  if(paired)paths.push(url)
  const html=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${esc(title)} | YUTAKEMO APP</title><meta name="description" content="${esc(desc)}">
+ <title>${esc(title)} | YUTAKEMO APP ${en?"":"ゆたけも"}</title><meta name="description" content="${esc(desc)}">
  <link rel="canonical" href="${url}">${alt}
  <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
  ${data?'<script type="application/ld+json">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script>':''}
@@ -29,7 +29,7 @@ function page(id,en,title,desc,body,app){
  <header><a class="brand" href="${local('',en)}">${logo}YUTAKEMO APP</a>
  <a href="${local(paired?id:'',!en)}" lang="${en?'ja':'en'}">${en?'日本語':'English'}</a>
  <a href="https://yutakemo.wixsite.com/ytkm">${en?'Main site':'公式サイト'} ↗</a></header>
- <main>${body}</main><footer>© YUTAKEMO APP <a href="${github}yutakemo-app-public">GitHub</a>${en?'<a href="support.html">Feedback</a> <a href="history.html">Updates (日本語)</a>':'<a href="history.html">更新履歴</a> <a href="support.html">ご要望・お問い合わせ</a>'}</footer>
+ <main>${body}</main><footer>© YUTAKEMO APP <a href="https://yutakemo.wixsite.com/ytkm">${en?"Yutakemo website":"ゆたけも公式サイト"} ↗</a> <a href="https://x.com/Yutakemo">X @Yutakemo ↗</a> <a href="${github}yutakemo-app-public">GitHub</a>${en?'<a href="en-support.html">Feedback</a> <a href="history.html">Updates (日本語)</a>':'<a href="history.html">更新履歴</a> <a href="support.html">ご要望・お問い合わせ</a>'}</footer>
  ${beacon?`<small>${en?'Page traffic is measured with':'ページの閲覧状況の集計に'} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>${en?'.':' を使用しています。'}</small><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${beacon}"}'></script>`:''}
  </body></html>`
  pages.set('/'+local(id,en),html)
@@ -59,14 +59,16 @@ tabs.forEach((tab,i)=>tab.onclick=()=>{
 </script>`)
 }
 page('history',false,'更新履歴','アプリのリリースと変更点',`<article><a href="index.html">← アプリ一覧</a><h1>更新履歴</h1><h3>サイトの更新</h3>${JSON.parse(readFileSync('history.json','utf8')).map(h=>'<p><strong>'+esc(h.date)+'</strong>　'+esc(h.text)+'</p>').join('')}<h3>アプリの更新</h3>${apps.map(a=>'<p><a href="'+a.id+'.html">'+esc(a.name)+'</a>　'+(a.history.length?a.history.map(s=>esc(s)).join(' / '):'更新情報は準備中です。')+'</p>').join('')}</article>`)
-page('support',false,'ご要望・お問い合わせ / Feedback','全アプリ共通のご要望・不具合報告フォーム。Send feedback about any app.',`<article>
-<a href="index.html">← アプリ一覧</a>　<a href="en.html" lang="en">All apps</a>
-<h1>ご要望・お問い合わせ</h1>
-<p>すべてのアプリのご要望、不具合、ご質問をこちらで受け付けます。返信が必要な場合だけメールアドレスをご記入ください。回答は公開されません。</p>
-<h2 lang="en">Feedback &amp; support</h2>
-<p lang="en">Choose an app and send a request, bug report or question. Responses are private. Include your email only if you would like a reply.</p>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSej-FwEZKFELoI46XY07IwEs2Xoqvwse_JzG_9GK_5L7NMTAg/viewform">フォームを開く / Open Google Form ↗</a>
-<iframe title="ご要望・お問い合わせ / Feedback" src="https://docs.google.com/forms/d/e/1FAIpQLSej-FwEZKFELoI46XY07IwEs2Xoqvwse_JzG_9GK_5L7NMTAg/viewform?embedded=true" width="100%" height="1450" style="border:0;margin-top:24px" loading="lazy" referrerpolicy="no-referrer"></iframe></article>`)
+for(const en of [false,true]){
+ const lang=en?'en':'ja'
+ const form='https://docs.google.com/forms/d/e/1FAIpQLSej-FwEZKFELoI46XY07IwEs2Xoqvwse_JzG_9GK_5L7NMTAg/viewform?hl='+lang
+ const title=en?'Feedback and support':'ご要望・お問い合わせ'
+ const intro=en?'Send feedback about YuCount, YuPosi, CRM Stars or CRM Thumbnail Provider. Choose the app, category and message. Only include an email if you want a reply. Responses are private.':'ゆカウント、ゆポジ、CRM Stars、CRM Thumbnail Provider の共通窓口です。対象アプリと種類を選び、内容をご記入ください。返信先は任意です。回答は公開されません。'
+ page('support',en,title,intro,`<article><a href="${local('',en)}">← ${en?'All apps':'アプリ一覧'}</a>
+ <h1>${title}</h1><p>${intro}</p>
+ <p><a class="btn" href="${local('support',!en)}">${en?'日本語':'English'}</a>　<a href="${form}">${en?'Open Google Form':'Googleフォームを開く'} ↗</a></p>
+ <iframe title="${title}" src="${form}&amp;embedded=true" width="100%" height="1450" style="border:0;margin-top:24px" loading="lazy" referrerpolicy="no-referrer"></iframe></article>`)
+}
 mkdirSync('dist',{recursive:true})
 for(const [path,html] of pages)writeFileSync('dist'+path,html)
 if(process.argv.includes('--serve'))createServer((req,res)=>{
